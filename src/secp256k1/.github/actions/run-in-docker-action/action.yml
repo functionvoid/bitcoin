@@ -42,13 +42,16 @@ runs:
       shell: bash
 
     - # Tell Docker to pass environment variables in `env` into the container.
+      env:
+        TAG: ${{ inputs.tag }}
+        COMMAND: ${{ inputs.command }}
       run: >
         docker run \
           $(echo '${{ toJSON(env) }}' | jq -r 'keys[] | "--env \(.) "') \
           --volume ${{ github.workspace }}:${{ github.workspace }} \
           --workdir ${{ github.workspace }} \
-          ${{ inputs.tag }} bash -c "
+          $TAG bash -c "
             git config --global --add safe.directory ${{ github.workspace }}
-            ${{ inputs.command }}
+            $COMMAND
           "
       shell: bash
