@@ -77,3 +77,5 @@ RUN \
     apt-get autoremove -y wget && \
     apt-get clean && rm -rf /var/lib/apt/lists/*
 
+RUN useradd -U -u 1000 appuser && chown -R 1000:1000 /root
+USER 1000
